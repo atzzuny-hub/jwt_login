@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>로그인</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+        <style>
+            * { box-sizing: border-box; margin: 0; padding: 0; }
+
+            body {
+                font-family: "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", system-ui, sans-serif;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 100%);
+                color: #1e293b;
+                padding: 16px;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 400px;
+                background: #ffffff;
+                border-radius: 16px;
+                box-shadow: 0 10px 30px rgba(30, 41, 59, 0.12);
+                padding: 40px 32px;
+            }
+
+            .card h1 {
+                font-size: 24px;
+                margin-bottom: 24px;
+                text-align: center;
+            }
+
+            label {
+                display: block;
+                font-size: 14px;
+                font-weight: 600;
+                margin: 16px 0 6px;
+            }
+
+            input {
+                width: 100%;
+                padding: 12px 14px;
+                font-size: 15px;
+                border: 1px solid #cbd5e1;
+                border-radius: 10px;
+                background: #f8fafc;
+                transition: border-color 0.15s, box-shadow 0.15s;
+            }
+
+            input:focus {
+                outline: none;
+                border-color: #6366f1;
+                box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+                background: #ffffff;
+            }
+
+            button {
+                width: 100%;
+                margin-top: 24px;
+                padding: 13px;
+                font-size: 15px;
+                font-weight: 700;
+                color: #ffffff;
+                background: #6366f1;
+                border: none;
+                border-radius: 10px;
+                cursor: pointer;
+                transition: background 0.15s;
+            }
+
+            button:hover { background: #4f46e5; }
+
+            button:disabled {
+                background: #a5b4fc;
+                cursor: not-allowed;
+            }
+
+            button.secondary {
+                background: #f1f5f9;
+                color: #334155;
+            }
+
+            button.secondary:hover { background: #e2e8f0; }
+
+            .error {
+                margin-top: 16px;
+                padding: 10px 12px;
+                font-size: 14px;
+                color: #b91c1c;
+                background: #fef2f2;
+                border: 1px solid #fecaca;
+                border-radius: 10px;
+            }
+
+            .muted {
+                color: #64748b;
+                font-size: 14px;
+                text-align: center;
+            }
+
+            dl.profile {
+                margin-top: 8px;
+                border: 1px solid #e2e8f0;
+                border-radius: 10px;
+                overflow: hidden;
+            }
+
+            dl.profile > div {
+                display: flex;
+                gap: 12px;
+                padding: 10px 14px;
+                font-size: 14px;
+            }
+
+            dl.profile > div:nth-child(odd) { background: #f8fafc; }
+
+            dl.profile dt {
+                flex: 0 0 96px;
+                font-weight: 600;
+                color: #475569;
+            }
+
+            dl.profile dd {
+                flex: 1;
+                word-break: break-all;
+            }
+
+            .token-meta {
+                margin-top: 16px;
+                font-size: 14px;
+                color: #475569;
+                text-align: center;
+            }
+
+            .actions {
+                display: flex;
+                gap: 10px;
+            }
+
+            [hidden] { display: none !important; }
+        </style>
+    </head>
+    <body>
+        <main class="card">
+            <!-- 세션 확인 중 -->
+            <!-- <p id="boot-message" class="muted">세션 확인 중…</p> -->
+
+            <!-- 로그인 폼 -->
+            <section id="login-section" >
+                <h1>로그인</h1>
+                <form id="login-form" novalidate>
+                    <label for="email">이메일</label>
+                    <input type="email" id="email" name="email"
+                           autocomplete="username" placeholder="you@example.com" required>
+
+                    <label for="password">비밀번호</label>
+                    <input type="password" id="password" name="password"
+                           autocomplete="current-password" placeholder="비밀번호를 입력하세요" required>
+
+                    <p id="login-error" class="error" role="alert" hidden></p>
+
+                    <button type="submit" id="login-button">로그인</button>
+                </form>
+            </section>
+
+            <!-- 로그인 성공 화면 -->
+            <section id="profile-section" hidden>
+                <h1>로그인 성공 🎉</h1>
+                <dl id="profile-info" class="profile"></dl>
+                <p class="token-meta">
+                    액세스 토큰 만료까지 <strong id="token-countdown">-</strong>
+                </p>
+                <div class="actions">
+                    <button type="button" id="refresh-button" class="secondary">토큰 재발급</button>
+                    <button type="button" id="logout-button">로그아웃</button>
+                </div>
+            </section>
+        </main>
+
+        <script src="script.js"></script>
+    </body>
+</html>
